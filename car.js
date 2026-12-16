@@ -7,27 +7,37 @@ export default class Car {
     this.width = width;
     this.length = length;
     this.speed = 0;
-    this.friction = 0.05;
     this.maxSpeed = 3;
+    this.accelarate = 0.2;
+    this.friction = 0.03;
+    this.angle = 0;
+
     this.control = new Control();
   }
 
-  draw(ctx) {
-    ctx.fillRect(
-      this.x - this.width / 2,
-      this.y - this.length / 2,
-      this.width,
-      this.length,
-    );
+  update(ctx) {
+    this.#move();
+
+    this.draw(ctx);
   }
 
-  update(ctx) {
+  #move() {
     if (this.control.up) {
-      this.speed += 1;
+      this.speed += this.accelarate;
     }
     if (this.control.down) {
-      this.speed -= 1;
+      this.speed -= this.accelarate;
     }
+    const flip = this.speed > 0 ? 1 : -1;
+    if (this.speed !== 0) {
+      if (this.control.right) {
+        this.angle += 0.03 * flip;
+      }
+      if (this.control.left) {
+        this.angle -= 0.03 * flip;
+      }
+    }
+
     if (this.speed > this.maxSpeed) {
       this.speed = this.maxSpeed;
     }
@@ -43,8 +53,15 @@ export default class Car {
       this.speed = 0;
     }
 
-    this.y -= this.speed;
+    this.x += Math.sin(this.angle) * this.speed;
+    this.y -= Math.cos(this.angle) * this.speed;
+  }
 
-    this.draw(ctx);
+  draw(ctx) {
+    ctx.save();
+    ctx.translate(this.x, this.y);
+    ctx.rotate(this.angle);
+    ctx.fillRect(-this.width / 2, -this.length / 2, this.width, this.length);
+    ctx.restore();
   }
 }
