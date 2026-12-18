@@ -1,11 +1,12 @@
 import Control from "./control.js";
+import { canvas } from "./app.js";
 
 export default class Car {
-  constructor(x, y, width, length) {
+  constructor(x, y, width, height) {
     this.x = x;
     this.y = y;
     this.width = width;
-    this.length = length;
+    this.height = height;
     this.speed = 0;
     this.maxSpeed = 4;
     this.accelarate = 0.2;
@@ -75,7 +76,7 @@ export default class Car {
     ctx.save();
     ctx.translate(this.x, this.y);
     ctx.rotate(this.angle);
-    ctx.fillRect(-this.width / 2, -this.length / 2, this.width, this.length);
+    ctx.fillRect(-this.width / 2, -this.height / 2, this.width, this.height);
     ctx.restore();
   }
 }
