@@ -4,15 +4,12 @@ export default class Control {
     this.down = false;
     this.left = false;
     this.right = false;
-    this.stop = false;
 
     this.#addKeyBoardListener();
   }
 
   #addKeyBoardListener() {
     document.addEventListener("keydown", (e) => {
-      console.log(e.key);
-
       switch (e.key) {
         case "5":
           this.up = true;
@@ -25,9 +22,6 @@ export default class Control {
           break;
         case "3":
           this.right = true;
-          break;
-        case "0":
-          this.stop = true;
           break;
       }
     });
@@ -44,9 +38,6 @@ export default class Control {
           break;
         case "3":
           this.right = false;
-          break;
-        case "0":
-          this.stop = false;
           break;
       }
     });

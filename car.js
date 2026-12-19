@@ -1,5 +1,4 @@
 import Control from "./control.js";
-import { canvas } from "./app.js";
 
 export default class Car {
   constructor(x, y, width, height) {
@@ -8,10 +7,9 @@ export default class Car {
     this.width = width;
     this.height = height;
     this.speed = 0;
-    this.maxSpeed = 4;
+    this.maxSpeed = 3;
     this.accelarate = 0.2;
     this.friction = 0.03;
-    this.breakPower = this.friction * 8;
     this.angle = 0;
 
     this.control = new Control();
@@ -19,8 +17,6 @@ export default class Car {
 
   update(ctx) {
     this.#move();
-
-    this.draw(ctx);
   }
 
   #move() {
@@ -54,28 +50,15 @@ export default class Car {
     if (Math.abs(this.speed) < this.friction) {
       this.speed = 0;
     }
-    if (this.control.stop) {
-      if (this.speed > 0) {
-        this.speed -= this.breakPower;
-        if (this.speed <= 0) {
-          this.speed = 0;
-        }
-      } else if (this.speed < 0) {
-        this.speed += this.breakPower;
-        if (this.speed >= 0) {
-          this.speed = 0;
-        }
-      }
-    }
-
-    this.y -= Math.cos(this.angle) * this.speed;
     this.x += Math.sin(this.angle) * this.speed;
+    this.y -= Math.cos(this.angle) * this.speed;
   }
 
   draw(ctx) {
     ctx.save();
     ctx.translate(this.x, this.y);
     ctx.rotate(this.angle);
+    ctx.beginPath();
     ctx.fillRect(-this.width / 2, -this.height / 2, this.width, this.height);
     ctx.restore();
   }
